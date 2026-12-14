@@ -276,7 +276,7 @@
     const user = currentUser();
     if (!user) return '<main class="container">' + pageHeader("프로필 수정", "로그인이 필요합니다.") + '<a class="primary-btn" href="#/login">로그인</a></main>';
     return '<main class="container">' + pageHeader("프로필 수정", "현재 브라우저에 저장되는 데모 프로필입니다.", '<a href="#/mypage" class="secondary-btn">마이페이지</a>') + flash() +
-      '<section class="form-card"><form class="post-form" data-form="profile"><div class="form-group"><label>사용자 이름</label><div class="readonly-field">' + escapeHtml(user.username) + '</div></div><div class="form-group"><label for="displayName">표시 이름</label><input id="displayName" name="displayName" maxlength="30" value="' + escapeHtml(user.displayName) + '" required></div><div class="form-group"><label for="bio">자기소개</label><textarea id="bio" name="bio" rows="5" maxlength="300">' + escapeHtml(user.bio || "") + '</textarea></div><div class="form-actions"><button type="submit" class="primary-btn">저장</button><a href="#/mypage" class="secondary-btn">취소</a></div></form></section></main>';
+      '<section class="form-card"><form class="post-form" data-form="profile"><div class="form-group"><label>사용자 이름</label><div class="readonly-field">' + escapeHtml(user.username) + '</div></div><div class="form-group"><label for="displayName">표시 이름</label><input id="displayName" name="displayName" type="text" maxlength="30" value="' + escapeHtml(user.displayName) + '" required></div><div class="form-group"><label for="bio">자기소개</label><textarea id="bio" name="bio" rows="5" maxlength="300">' + escapeHtml(user.bio || "") + '</textarea></div><div class="form-actions"><button type="submit" class="primary-btn">저장</button><a href="#/mypage" class="secondary-btn">취소</a></div></form></section></main>';
   }
 
   function passwordPage() {
