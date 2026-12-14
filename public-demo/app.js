@@ -152,7 +152,6 @@
       '<button type="button" id="prevSlide" class="hero-control-btn" aria-label="이전 슬라이드">‹</button>' +
       '<button type="button" id="pauseSlide" class="hero-control-btn" aria-label="자동 재생 일시정지">Ⅱ</button>' +
       '<button type="button" id="nextSlide" class="hero-control-btn" aria-label="다음 슬라이드">›</button></div></section>' +
-      '<main class="container">' +
       '<main class="container">' + flash() + '<section class="welcome"><h2>VulnLab 보안 실습 포털</h2><p>웹 애플리케이션의 주요 기능과 보안 대응 원칙을 확인할 수 있는 브라우저 데모입니다.</p></section>' +
       '<div class="demo-grid">' +
       '<a class="demo-card" href="#/board"><div class="demo-icon">01</div><strong>사내 게시판</strong><span>게시글 작성, 수정, 삭제 및 검색 기능을 체험할 수 있습니다.</span></a>' +
