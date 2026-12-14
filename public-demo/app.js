@@ -115,7 +115,7 @@
     const items = [
       ["#/board", "사내 게시판", "공지사항 및 게시글 확인"],
       ["#/materials", "자료실", "업무 자료 업로드 및 관리"],
-      ["#/system", "시스템 상태", "보안 점검 및 데모 정보"],
+      ["#/system", "시스템 상태", "서비스 및 시스템 정보 확인"],
       ["#/admin", "사용자 관리", "사용자 계정 및 권한 관리"]
     ];
     const current = routeInfo().path;
@@ -130,7 +130,7 @@
   }
 
   function footer() {
-    return '<footer>VulnLab Browser Demo <span class="demo-muted">· Frontend-only demonstration</span></footer>';
+    return '<footer>VulnLab Internal Portal</footer>';
   }
 
   function pageHeader(title, description, action) {
@@ -238,23 +238,19 @@
   }
 
   function systemPage() {
-    const checks = [
-      ["SQL Injection", "이 데모는 SQL DB에 연결하지 않습니다. 실제 PHP 백엔드에서는 Prepared Statement와 최소 권한 DB 계정을 적용해야 합니다.", "데모 범위"],
-      ["XSS", "사용자 입력은 HTML 이스케이프 후 표시합니다. 테스트 입력은 textContent로 출력되어 스크립트로 실행되지 않습니다.", "적용"],
-      ["CSRF", "이 데모는 서버 상태 변경 요청을 보내지 않습니다. 실제 백엔드에서는 CSRF 토큰과 SameSite 쿠키를 적용해야 합니다.", "서버 적용 필요"],
-      ["IDOR / 접근 제어", "화면에서 본인 게시글과 관리자 기능을 구분하지만, 클라이언트 검사는 우회할 수 있습니다. 서버 측 소유권 검사가 필요합니다.", "서버 적용 필요"],
-      ["파일 업로드", "파일 형식과 크기를 브라우저에서 확인합니다. 실제 업로드 서버의 검증과 저장 경로 분리는 별도로 필요합니다.", "데모 범위"],
-      ["인증 / 세션", "데모 로그인 상태는 localStorage에 저장됩니다. 실제 계정 인증이나 세션 보안으로 간주하면 안 됩니다.", "데모 전용"]
-    ];
-    return '<main class="container">' + pageHeader("시스템 상태 및 보안 점검", "브라우저 데모의 처리 방식과 실제 서버에서 필요한 방어 조치를 구분합니다.") +
-      '<div class="demo-note"><strong>실행 환경</strong><br>Frontend-only · Static HTML/CSS/JavaScript · Browser localStorage<br>CentOS, TeraTerm, Apache, PHP, MariaDB 연결: 사용하지 않음</div>' +
-      '<h3 class="demo-section-title">보안 항목</h3><div class="demo-status-list">' + checks.map(function (item) {
-        const statusClass = item[2] === "적용" ? "ok" : "warn";
-        return '<div class="demo-status-row"><div><strong>' + item[0] + '</strong><p>' + item[1] + '</p></div><div class="demo-status-right"><span class="demo-pill ' + statusClass + '">' + item[2] + '</span></div></div>';
-      }).join("") + '</div>' +
-      '<h3 class="demo-section-title">안전한 출력 테스트 (XSS)</h3><section class="form-card"><form data-form="security-test"><div class="form-group"><label for="xssInput">테스트 문자열</label><input id="xssInput" name="value" type="text" value="&lt;script&gt;alert(1)&lt;/script&gt;" maxlength="300"></div><button class="primary-btn" type="submit">문자열 출력</button></form><p class="demo-form-help">입력값은 HTML로 해석하지 않고 텍스트로 표시합니다.</p><div id="safeOutput" class="demo-test-output">여기에 안전하게 출력됩니다.</div></section>' +
-      '<h3 class="demo-section-title">검색 입력 테스트 (SQL Injection)</h3><section class="form-card"><p>아래 문자열을 검색해도 SQL 명령으로 실행되지 않고 게시글 제목·본문의 일반 문자열로만 비교됩니다.</p><a class="secondary-btn" href="#/search?q=%27%20OR%201%3D1%20--">테스트 문자열 검색하기</a></section>' +
-      '<div class="demo-note"><strong>중요한 한계</strong><br>이 페이지는 서버 측 보안 구현을 대체하지 않습니다. 실제 보안 강화 결과를 주장하려면 PHP 백엔드, DB 권한, 세션, CSRF, 업로드 처리까지 서버 환경에서 별도로 구현하고 재검증해야 합니다.</div></main>';
+    return '<main class="container">' +
+      pageHeader("시스템 상태", "시스템 파일 접근 상태와 오류 정보를 확인합니다.") +
+      '<section class="error-card">' +
+        '<div class="error-card-header">' +
+          '<div><span class="error-status">ERROR</span><h3>시스템 파일 확인 실패</h3></div>' +
+        '</div>' +
+        '<div class="error-output">Warning: readfile(): Failed to open stream: No such file or directory</div>' +
+      '</section>' +
+      '<section class="warning-box">' +
+        '<strong>보안 실습 안내</strong>' +
+        '<p>PHP 오류 메시지가 사용자 화면에 그대로 출력되어 서버 내부 경로와 파일 정보가 노출되는 상황을 재현합니다.</p>' +
+      '</section>' +
+      '</main>';
   }
 
   function adminPage() {
