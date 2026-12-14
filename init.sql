@@ -1,0 +1,10 @@
+CREATE DATABASE IF NOT EXISTS vulnlab CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER IF NOT EXISTS 'vulnlab'@'localhost' IDENTIFIED BY 'vulnlab123!';
+CREATE USER IF NOT EXISTS 'vulnlab'@'127.0.0.1' IDENTIFIED BY 'vulnlab123!';
+GRANT ALL PRIVILEGES ON vulnlab.* TO 'vulnlab'@'localhost';
+GRANT ALL PRIVILEGES ON vulnlab.* TO 'vulnlab'@'127.0.0.1'; FLUSH PRIVILEGES;
+USE vulnlab; DROP TABLE IF EXISTS posts; DROP TABLE IF EXISTS users;
+CREATE TABLE users(id INT AUTO_INCREMENT PRIMARY KEY,username VARCHAR(50) UNIQUE NOT NULL,password VARCHAR(255) NOT NULL,role VARCHAR(20) NOT NULL DEFAULT 'user',bio TEXT);
+CREATE TABLE posts(id INT AUTO_INCREMENT PRIMARY KEY,title VARCHAR(255) NOT NULL,content TEXT NOT NULL,author VARCHAR(50) NOT NULL,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+INSERT INTO users(username,password,role,bio) VALUES ('admin','admin123','admin','관리자'),('alice','alice123','user','Alice'),('bob','bob123','user','Bob');
+INSERT INTO posts(title,content,author) VALUES ('공지','교육용 취약 웹앱입니다. 외부 공개 금지.','admin');

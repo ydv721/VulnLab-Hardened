@@ -1,0 +1,2 @@
+<?php require_once __DIR__.'/config/session.php';require_once __DIR__.'/config/db.php';$m='';if($_SERVER['REQUEST_METHOD']==='POST'){if(empty($_SESSION['uid']))$m='로그인 필요';else{$pw=$_POST['password']??'';$s=$conn->prepare('UPDATE users SET password=? WHERE id=?');$s->bind_param('si',$pw,$_SESSION['uid']);$s->execute();$m='변경됨';}} ?>
+<!doctype html><meta charset="utf-8"><h1>CSRF 보호 없는 비밀번호 변경</h1><p><?=htmlspecialchars($m)?></p><form method="post"><input type="password" name="password"><button>변경</button></form><a href="/">홈</a>
