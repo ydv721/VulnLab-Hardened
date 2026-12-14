@@ -129,11 +129,6 @@
     }).join("") + "</nav>";
   }
 
-  function demoBanner() {
-    return '<div class="demo-banner"><strong>브라우저 독립 실행형 데모</strong>' +
-      'TeraTerm, CentOS, Apache, PHP, MariaDB 연결 없이 실행됩니다. 게시글·계정·파일 목록은 이 브라우저의 localStorage에만 저장됩니다. 실제 계정이나 민감한 정보는 입력하지 마세요.</div>';
-  }
-
   function footer() {
     return '<footer>VulnLab Browser Demo <span class="demo-muted">· Frontend-only demonstration</span></footer>';
   }
@@ -318,7 +313,7 @@
       case "/password": content = passwordPage(); break;
       default: content = notFoundPage();
     }
-    root.innerHTML = header() + nav() + demoBanner() + content + footer();
+    root.innerHTML = header() + nav() + content + footer();
     setupSlider();
   }
 
